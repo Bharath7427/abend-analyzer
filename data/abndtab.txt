@@ -1,0 +1,46 @@
+* ABEND CODE TABLE
+* COLS 1-5 CODE, COL 7 TYPE (C=CAUSE, A=ACTION), COLS 9-80 TEXT
+S001  C I/O error, often a wrong record length or reading past end of file.
+S001  A Compare LRECL and BLKSIZE with the file; check end-of-file logic.
+S013  C A file could not be opened, often DCB conflict or missing member.
+S013  A Read the IEC141I message; compare the DCB with the FD; check member.
+S0C1  C Invalid instruction, often a bad call or a file that is not open.
+S0C1  A Check for missing DD statements, failed OPENs and wrong CALL names.
+S0C4  C Storage the program may not use, often a bad subscript or pointer.
+S0C4  A Check subscripts, table limits and LINKAGE SECTION parameters.
+S0C7  C Non-numeric data was used in a numeric field.
+S0C7  A Find the failing field in the dump; check input data and VALUEs.
+S0C9  C Binary divide by zero, or the result was too large.
+S0C9  A Check the divisor before DIVIDE, or add ON SIZE ERROR.
+S0CB  C Packed decimal divide by zero, or the result was too large.
+S0CB  A Check the divisor before DIVIDE, or add ON SIZE ERROR.
+S122  C The job was cancelled by the operator, with a dump.
+S122  A Ask operations why; look for a loop, a long wait or a held resource.
+S213  C A file could not be opened because it was not found on the volume.
+S213  A Check the data set name, VOL=SER and whether it was deleted.
+S222  C The job was cancelled by the operator or a user, without a dump.
+S222  A Ask operations why; look for a loop, a long wait or a held resource.
+S322  C The step used more CPU time than it was allowed.
+S322  A Look for an endless loop first; raise TIME= only if the work is real.
+S522  C The job waited longer than the allowed wait time.
+S522  A Look for a data set or tape the job was waiting for.
+S722  C The job wrote more output than it was allowed.
+S722  A Look for a loop writing to SYSOUT, then check the output limits.
+S806  C A program could not be found.
+S806  A Check the PGM= or CALL name, and that STEPLIB has the right library.
+S80A  C Not enough virtual storage was available.
+S80A  A Check the REGION value and look for storage that is never released.
+S878  C Not enough virtual storage was available.
+S878  A Check the REGION value and look for storage that is never released.
+S913  C The user is not authorized to use the data set.
+S913  A Read the ICH408I message; ask security for the access it names.
+SB37  C The output data set ran out of space and could not extend.
+SB37  A Increase SPACE, allow more volumes or free space on the volume.
+SD37  C The primary space filled up and no secondary space was given.
+SD37  A Add a secondary amount to the SPACE parameter.
+SE37  C The data set ran out of space, often a full partitioned data set.
+SE37  A Compress the PDS, or increase the SPACE allocation.
+U4038 C Language Environment ended the program after a severe error.
+U4038 A Read the CEE and IGZ messages in SYSOUT and CEEDUMP for the cause.
+JCLER C The job has a JCL error, so it did not run or did not finish.
+JCLER A Read the IEF and IEFC messages; check syntax and data set names.
