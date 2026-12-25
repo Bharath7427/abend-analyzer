@@ -1,0 +1,22 @@
+ABEND ANALYZER REPORT
+====================================================================================================
+
+#    1  JOB: TSTDEMO1  STEP: STEP010            CODE: SFFF   REASON: 00000000
+  LIKELY CAUSE: This code is not in the abend table.
+  CHECK FIRST:  Look it up in the MVS System Codes manual.
+
+#    2  JOB: TSTDEMO2  STEP: STEP010            CODE: U0999  REASON: N/A
+  LIKELY CAUSE: User abend set by the program or product.
+  CHECK FIRST:  Read the messages in SYSOUT just before it.
+
+#    3  JOB: TSTDEMO3  STEP: STEP010            CODE: S806   REASON: 00000004
+  LIKELY CAUSE: A program could not be found.
+  CHECK FIRST:  Check the PGM= or CALL name, and that STEPLIB has the right library.
+
+SUMMARY
+----------------------------------------------------------------------------------------------------
+LINES READ                        3
+ABENDS                            3
+JCL ERRORS                        0
+CODES NOT IN TABLE                2
+  TIMES SEEN: S806                1

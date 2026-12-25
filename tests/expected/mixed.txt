@@ -1,0 +1,37 @@
+ABEND ANALYZER REPORT
+====================================================================================================
+
+#    1  JOB: PAYDEMO1  STEP: STEP020            CODE: S0C7   REASON: 00000007
+  LIKELY CAUSE: Non-numeric data was used in a numeric field.
+  CHECK FIRST:  Find the failing field in the dump; check input data and VALUEs.
+
+#    2  JOB: BILDEMO1  STEP: SORTOUT LOADSTEP   CODE: SB37   REASON: 00000004
+  LIKELY CAUSE: The output data set ran out of space and could not extend.
+  CHECK FIRST:  Increase SPACE, allow more volumes or free space on the volume.
+
+#    3  JOB: RPTDEMO1  STEP: N/A                CODE: JCLER  REASON: N/A
+  LIKELY CAUSE: The job has a JCL error, so it did not run or did not finish.
+  CHECK FIRST:  Read the IEF and IEFC messages; check syntax and data set names.
+
+#    4  JOB: CUSDEMO1  STEP: STEP010            CODE: U4038  REASON: 00000001
+  LIKELY CAUSE: Language Environment ended the program after a severe error.
+  CHECK FIRST:  Read the CEE and IGZ messages in SYSOUT and CEEDUMP for the cause.
+
+#    5  JOB: INVDEMO1  STEP: N/A                CODE: JCLER  REASON: N/A
+  LIKELY CAUSE: The job has a JCL error, so it did not run or did not finish.
+  CHECK FIRST:  Read the IEF and IEFC messages; check syntax and data set names.
+
+#    6  JOB: PAYDEMO2  STEP: STEP030            CODE: S0C7   REASON: 00000000
+  LIKELY CAUSE: Non-numeric data was used in a numeric field.
+  CHECK FIRST:  Find the failing field in the dump; check input data and VALUEs.
+
+SUMMARY
+----------------------------------------------------------------------------------------------------
+LINES READ                       12
+ABENDS                            4
+JCL ERRORS                        2
+CODES NOT IN TABLE                0
+  TIMES SEEN: S0C7                2
+  TIMES SEEN: SB37                1
+  TIMES SEEN: U4038               1
+  TIMES SEEN: JCLER               2
